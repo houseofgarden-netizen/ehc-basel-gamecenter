@@ -1,4 +1,4 @@
-name: SIHF Verbindungstest
+name: SIHF Statistik API Test
 
 on:
   workflow_dispatch:
@@ -8,15 +8,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: SIHF API testen
+      - name: SIHF Spieldaten abrufen
         run: |
-          echo "Starte SIHF Verbindungstest"
+          echo "Starte SIHF Statistik API Test"
 
-          curl -L \
+          curl --fail-with-body -sS -L \
             --max-time 30 \
-            -o sihf-response.txt \
+            --get \
+            --data-urlencode "alias=results" \
+            --data-urlencode "searchQuery=1,8,10,11//1,8,9,20,47,48,50,90,81" \
+            --data-urlencode "filterQuery=2027" \
+            --data-urlencode "filterBy=Season" \
+            -o sihf.json \
             -w "HTTP Status: %{http_code}\n" \
-            https://data.sihf.ch
+            https://dvdata.sihf.ch/statistic/api/cms/table
 
-          echo "Antwort erhalten:"
-          head -c 500 sihf-response.txt
+          python -m json.tool sihf.json > /dev/null
+
+          python -c "import json; d=json.load(open('sihf.json')); print('Antworttyp:', type(d).__name__); print('Datenfelder:', list(d.keys()) if isinstance(d,dict) else 'Keine Objektstruktur'); print('Spiele:', len(d.get('data',[])) if isinstance(d,dict) and isinstance(d.get('data'),list) else 'Nicht ermittelbar')"
