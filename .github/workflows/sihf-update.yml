@@ -1,0 +1,22 @@
+name: SIHF Verbindungstest
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-sihf:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: SIHF API testen
+        run: |
+          echo "Starte SIHF Verbindungstest"
+
+          curl -L \
+            --max-time 30 \
+            -o sihf-response.txt \
+            -w "HTTP Status: %{http_code}\n" \
+            https://data.sihf.ch
+
+          echo "Antwort erhalten:"
+          head -c 500 sihf-response.txt
