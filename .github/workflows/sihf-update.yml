@@ -1,4 +1,4 @@
-name: SIHF Statistik API Test
+name: SIHF fastRhockey Test
 
 on:
   workflow_dispatch:
@@ -8,21 +8,31 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: R installieren
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: fastRhockey installieren
+        run: |
+          Rscript -e 'install.packages("fastRhockey", repos=c("https://sportsdataverse.r-universe.dev", "https://cloud.r-project.org"))'
+
       - name: SIHF Spieldaten abrufen
         run: |
-          echo "Starte SIHF Statistik API Test"
+          Rscript -e '
+          library(fastRhockey)
 
-          curl --fail-with-body -sS -L \
-            --max-time 30 \
-            --get \
-            --data-urlencode "alias=results" \
-            --data-urlencode "searchQuery=1,8,10,11//1,8,9,20,47,48,50,90,81" \
-            --data-urlencode "filterQuery=2027" \
-            --data-urlencode "filterBy=Season" \
-            -o sihf.json \
-            -w "HTTP Status: %{http_code}\n" \
-            https://data.sihf.ch/statistic/api/cms/table
+          cat("Starte SIHF API Test\n")
 
-          python -m json.tool sihf.json > /dev/null
+          daten <- sihf_game_info(
+            game_id = 20261105000325
+          )
 
-          python -c "import json; d=json.load(open('sihf.json')); print('Antworttyp:', type(d).__name__); print('Datenfelder:', list(d.keys()) if isinstance(d,dict) else 'Keine Objektstruktur'); print('Spiele:', len(d.get('data',[])) if isinstance(d,dict) and isinstance(d.get('data'),list) else 'Nicht ermittelbar')"
+          print(daten)
+
+          if (nrow(daten) == 0) {
+            stop("Keine Spieldaten erhalten")
+          }
+
+          cat("SIHF API Test erfolgreich\n")
+          '
