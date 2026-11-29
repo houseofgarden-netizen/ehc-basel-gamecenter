@@ -21,7 +21,7 @@ jobs:
             --data-urlencode "filterBy=Season" \
             -o sihf.json \
             -w "HTTP Status: %{http_code}\n" \
-            https://dvdata.sihf.ch/statistic/api/cms/table
+            https://data.sihf.ch/statistic/api/cms/table
 
           python -m json.tool sihf.json > /dev/null
 
