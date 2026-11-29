@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EHC Basel Nachwuchs</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+header {
+  background: #bd162c;
+  padding: 25px;
+  text-align: center;
+}
+main { padding: 20px; }
+button {
+  background: #bd162c;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 5px;
+}
+.card {
+  background: #202c40;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>EHC Basel Nachwuchs</h1>
+<p>Mein Hockey Gamecenter</p>
+</header>
+
+<main>
+<p>🏒 Erste Testversion mit Beispieldaten</p>
+
+<button onclick="show('spiele')">Spiele</button>
+<button onclick="show('tabelle')">Tabelle</button>
+<button onclick="show('teams')">Teams</button>
+
+<div id="content"></div>
+</main>
+
+<script>
+function show(page) {
+ let content = document.getElementById("content");
+
+ if (page === "spiele") {
+   content.innerHTML = `
+   <div class="card">
+   <h3>U20</h3>
+   <p>EHC Basel vs. EHC Olten</p>
+   <p>17:15 Uhr</p>
+   </div>
+   <div class="card">
+   <h3>U17</h3>
+   <p>EHC Basel vs. SC Langenthal</p>
+   <p>12:30 Uhr</p>
+   </div>`;
+ }
+
+ if (page === "tabelle") {
+   content.innerHTML = `
+   <div class="card">
+   <h3>Beispiel-Rangliste</h3>
+   <p>1. EHC Basel - 26 Punkte</p>
+   <p>2. EHC Olten - 23 Punkte</p>
+   </div>`;
+ }
+
+ if (page === "teams") {
+   content.innerHTML = `
+   <div class="card">
+   <h3>EHC Basel Nachwuchs</h3>
+   <p>U20 | U17 | U15</p>
+   </div>`;
+ }
+}
+show("spiele");
+</script>
+
+</body>
+</html>
