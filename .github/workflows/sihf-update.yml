@@ -8,6 +8,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Systembibliotheken installieren
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libcurl4-openssl-dev \
+            libssl-dev \
+            libxml2-dev
+
       - name: R installieren
         uses: r-lib/actions/setup-r@v2
         with:
@@ -16,6 +24,7 @@ jobs:
       - name: fastRhockey installieren
         run: |
           Rscript -e 'install.packages("fastRhockey", repos=c("https://sportsdataverse.r-universe.dev", "https://cloud.r-project.org"))'
+          Rscript -e 'library(fastRhockey); cat("Installation erfolgreich\n")'
 
       - name: SIHF Spieldaten abrufen
         run: |
